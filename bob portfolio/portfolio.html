@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Background Glow */
+    .glow1,
+    .glow2 {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+    }
+
+    .glow1 {
+      background: #00d9ff;
+      top: -100px;
+      left: -100px;
+      opacity: 0.2;
+    }
+
+    .glow2 {
+      background: #0066ff;
+      bottom: -100px;
+      right: -100px;
+      opacity: 0.2;
+    }
+
+    /* Navbar */
+    nav {
+      width: 100%;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(0,0,0,0.3);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #00d9ff;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ccc;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #00d9ff;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 40px 10%;
+    }
+
+    .badge {
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: 1px solid rgba(0,217,255,0.3);
+      background: rgba(0,217,255,0.1);
+      color: #00d9ff;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-size: 70px;
+      max-width: 1000px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: #00d9ff;
+    }
+
+    .hero p {
+      max-width: 700px;
+      color: #aaa;
+      margin-top: 25px;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 15px 35px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #00d9ff;
+      color: black;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,217,255,0.3);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      border-color: #00d9ff;
+      color: #00d9ff;
+    }
+
+    /* Features */
+    .features {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap: 25px;
+      margin-top: 100px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 25px;
+      transition: 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(0,217,255,0.5);
+    }
+
+    .feature-card h3 {
+      color: #00d9ff;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .feature-card p {
+      color: #aaa;
+      line-height: 1.7;
+    }
+
+    /* Section */
+    section {
+      padding: 100px 10%;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 50px;
+      margin-bottom: 15px;
+    }
+
+    .section-title span {
+      color: #00d9ff;
+    }
+
+    .section-title p {
+      color: #aaa;
+    }
+
+    /* About */
+    .about-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: #aaa;
+      line-height: 1.8;
+      font-size: 18px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat h3 {
+      color: #00d9ff;
+      font-size: 35px;
+    }
+
+    .stat p {
+      color: #888;
+      margin-top: 8px;
+    }
+    img{
+        border-radius: 150px;
+        width: 300px;
+        margin-top: 10px;
+    }
+
+    /* Terminal */
+    .terminal {
+      background: #0f172a;
+      padding: 30px;
+      border-radius: 25px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 0 40px rgba(0,217,255,0.1);
+    }
+
+    .dots {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .red { background: #ff5f56; }
+    .yellow { background: #ffbd2e; }
+    .green { background: #27c93f; }
+
+    .terminal p {
+      font-family: monospace;
+      margin-bottom: 12px;
+      color: #ddd;
+    }
+
+    .terminal span {
+      color: #00d9ff;
+    }
+
+    .success {
+      color: #27c93f !important;
+    }
+
+    /* Skills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .skill {
+      padding: 15px 30px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.3s;
+    }
+
+    .skill:hover {
+      background: #00d9ff;
+      color: black;
+      transform: scale(1.05);
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 25px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(0,217,255,0.5);
+    }
+
+    .project-image {
+      height: 220px;
+      background: linear-gradient(135deg, rgba(0,217,255,0.2), rgba(0,102,255,0.2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      color: rgba(255,255,255,0.08);
+      font-weight: bold;
+    }
+
+    .project-content {
+      padding: 30px;
+    }
+
+    .project-content h3 {
+      margin-bottom: 15px;
+      font-size: 25px;
+    }
+
+    .project-content p {
+      color: #aaa;
+      line-height: 1.7;
+    }
+
+    .project-content a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #00d9ff;
+      text-decoration: none;
+    }
+
+    /* webdesign */
+    .webdesign {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 25px;
+  margin-top: 50px;
+}
+
+.webdesign-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.webdesign-card:hover {
+  transform: translateY(-8px);
+  border-color: #ff6600;
+  box-shadow: 0 10px 30px rgba(255,102,0,0.2);
+}
+
+.webdesign-image img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.webdesign-content {
+  padding: 20px;
+}
+
+.webdesign-content h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.webdesign-content p {
+  color: #aaa;
+  line-height: 1.6;
+}
+    /* Contact */
+    .contact-box {
+      max-width: 800px;
+      margin: auto;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 50px;
+      border-radius: 35px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-box p {
+      color: #aaa;
+      margin: 25px 0;
+      line-height: 1.8;
+    }
+
+    .contact-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .contact-form input {
+      width: 100%;
+      max-width: 400px;
+      padding: 18px;
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(0,0,0,0.3);
+      color: white;
+      outline: none;
+    }
+
+    .contact-form button {
+      padding: 18px 35px;
+      border: none;
+      border-radius: 15px;
+      background: #00d9ff;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .section-title h2 {
+        font-size: 40px;
+      }
+
+      .contact-box {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow1"></div>
+  <div class="glow2"></div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">RomelArado<span>.</span></div>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge"> Available for Web Development Projects</div>
+
+    <h1>
+      Building Modern & <span>Professional Websites</span>
+    </h1>
+
+    <p>
+      Passionate web developer focused on creating clean,
+      responsive, and modern websites with smooth user experiences
+      and creative interfaces.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-secondary">Contact Me</a>
+    </div>
+
+    <!-- Interesting Feature Cards -->
+    <div class="features">
+      <div class="feature-card">
+        <h3>Fast Performance</h3>
+        <p>
+          Optimized websites with fast loading speed and smooth interactions.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Modern UI</h3>
+        <p>
+          Clean and responsive layouts designed for all screen sizes.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Creative Coding</h3>
+        <p>
+          Interactive and visually engaging web experiences using clean code.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="section-title">
+      <h2>About <span>Me</span></h2>
+      <p>Web developer and programmer focused on modern development.</p>
+      <img src="IMG.jfif">
+    </div>
+
+    <div class="about-container">
+      <div class="about-text">
+        <p>
+          I specialize in web development and programming,
+          creating responsive and professional websites with clean
+          user interfaces and modern design principles.
+          I enjoy building digital experiences that are both
+          functional and visually appealing.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <h3>20+</h3>
+            <p>Projects</p>
+          </div>
+
+          <div class="stat">
+            <h3>3+</h3>
+            <p>Years Learning</p>
+          </div>
+
+          <div class="stat">
+            <h3>100%</h3>
+            <p>Responsive</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interesting Terminal -->
+      <div class="terminal">
+        <div class="dots">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+
+        <p><span>></span> Initializing portfolio...</p>
+        <p><span>></span> Loading modern UI...</p>
+        <p><span>></span> Connecting projects...</p>
+        <p><span>></span> Deploying website...</p>
+        <p class="success">✔ Website launched successfully.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="section-title">
+      <h2>My <span>Skills</span></h2>
+      <p>Technologies and tools I use.</p>
+    </div>
+
+    <div class="skills">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">Java</div>
+      <div class="skill">Kotlin</div>
+      <div class="skill">PHP</div>
+      <div class="skill">MySQL</div>
+      <div class="skill">Responsive Design</div>
+      <div class="skill">UI/UX</div>
+      <div class="skill">GitHub</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="section-title">
+      <h2>Featured <span>Projects</span></h2>
+      <p>Some modern web development projects.</p>
+    </div>
+
+    <div class="projects">
+      <div class="project-card">
+        <div class="project-image">01</div>
+
+        <div class="project-content">
+          <h3>Business Landing Page</h3>
+          <p>
+            Responsive business website with modern UI,
+            mobile optimization, and smooth user experience.
+          </p>
+
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">02</div>
+
+        <div class="project-content">
+          <h3>Developer Dashboard</h3>
+          <p>
+            Interactive dashboard interface with modern layouts,
+            animations, and responsive design.
+          </p>
+
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">03</div>
+
+        <div class="project-content">
+          <h3>Custom Web App</h3>
+          <p>
+            Dynamic web application with clean frontend design
+            and professional functionality.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- My Work -->
+<section>
+  <div class="section-title">
+    <h2>My <span>Work</span></h2>
+    <p>Selected Projects</p>
+  </div>
+
+  <div class="webdesign">
+
+    <!-- Project 1 -->
+    <div class="webdesign-card">
+      <div class="webdesign-image">
+        <img src="coffee.jpg" alt="Coffee Shop Website">
+      </div>
+
+      <div class="webdesign-content">
+        <h3>Coffee Shop Website</h3>
+        <p>Modern and responsive coffee shop landing page design.</p>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="webdesign-card">
+      <div class="webdesign-image">
+        <img src="fitness.jpg" alt="Fitness Website">
+      </div>
+
+      <div class="webdesign-content">
+        <h3>Fitness Website</h3>
+        <p>Creative fitness website with modern dark UI design.</p>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="webdesign-card">
+      <div class="webdesign-image">
+        <img src="skincare.jpg" alt="Skincare Design">
+      </div>
+
+      <div class="webdesign-content">
+        <h3>Skincare Social Post</h3>
+        <p>Clean product advertisement design for skincare brand.</p>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="webdesign-card">
+      <div class="webdesign-image">
+        <img src="finance.jpg" alt="Finance App UI">
+      </div>
+
+      <div class="webdesign-content">
+        <h3>Finance App UI</h3>
+        <p>Mobile finance application UI/UX concept design.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Contact -->
+<section id="contact">
+  <div class="contact-box">
+    <div class="section-title">
+      <h2>Let's Build Something <span>Amazing</span></h2>
+    </div>
+
+    <p>
+      Looking for a clean and professional website?
+      Let's work together and turn ideas into reality.
+    </p>
+
+    <div style="margin-top:30px; line-height:2;">
+      <h3>Email</h3>
+      <p style="color:#00d9ff; font-size:20px;">
+        romelarado@gmail.com
+      </p>
+
+      <h3 style="margin-top:25px;">Contact Number</h3>
+      <p style="color:#00d9ff; font-size:20px;">
+        09096953570
+      </p>
+    </div>
+  </div>
+</section>
+
+  <footer>
+    © 2026 Developer Portfolio • Built with clean code.
+  </footer>
+
+</body>
+</html>
